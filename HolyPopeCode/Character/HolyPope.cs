@@ -1,4 +1,5 @@
-﻿using BaseLib.Abstracts;
+using BaseLib.Abstracts;
+using BaseLib.Utils;
 using BaseLib.Utils.NodeFactories;
 using HolyPope.HolyPopeCode.Cards;
 using HolyPope.HolyPopeCode.Extensions;
@@ -7,46 +8,53 @@ using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
-
-
+using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace HolyPope.HolyPopeCode.Character;
 
 public class HolyPope : PlaceholderCharacterModel
 {
     public const string CharacterId = "HolyPope";
-    
+
     public static readonly Color Color = new("ffffff");
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Neutral;
     public override int StartingHp => 70;
-    
-public override IEnumerable<CardModel> StartingDeck =>
-[
-    ModelDb.Card<HolyPopeStrike>(),
-    ModelDb.Card<HolyPopeStrike>(),
-    ModelDb.Card<HolyPopeStrike>(),
-    ModelDb.Card<HolyPopeDefend>(),
-    ModelDb.Card<HolyPopeDefend>(),
-    ModelDb.Card<HolyPopeDefend>(),
-    ModelDb.Card<HolyPopeDefend>(),
-    ModelDb.Card<Prayer>(),
-];
+
+    // Use the custom PNG for the in-combat character visual.
+    public override NCreatureVisuals? CreateCustomVisuals()
+    {
+        return GodotUtils.CreatureVisualsFromImage(
+            "res://HolyPope/images/Charui/HolyPope.png"
+        );
+    }
+
+    public override IEnumerable<CardModel> StartingDeck =>
+    [
+        ModelDb.Card<HolyPopeStrike>(),
+        ModelDb.Card<HolyPopeStrike>(),
+        ModelDb.Card<HolyPopeStrike>(),
+        ModelDb.Card<HolyPopeDefend>(),
+        ModelDb.Card<HolyPopeDefend>(),
+        ModelDb.Card<HolyPopeDefend>(),
+        ModelDb.Card<HolyPopeDefend>(),
+        ModelDb.Card<Prayer>(),
+    ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
         ModelDb.Relic<BurningBlood>()
     ];
-    
+
     public override CardPoolModel CardPool => ModelDb.CardPool<HolyPopeCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<HolyPopeRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<HolyPopePotionPool>();
-    
-    /*  PlaceholderCharacterModel will utilize placeholder basegame assets for most of your character assets until you
-        override all the other methods that define those assets. 
-        These are just some of the simplest assets, given some placeholders to differentiate your character with. 
-        You don't have to, but you're suggested to rename these images. */
+
+    /*
+     * PlaceholderCharacterModel supplies base-game assets for the other
+     * character assets until they are overridden.
+     */
     public override Control CustomIcon
     {
         get
@@ -56,9 +64,9 @@ public override IEnumerable<CardModel> StartingDeck =>
             return icon;
         }
     }
+
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
 }
-
