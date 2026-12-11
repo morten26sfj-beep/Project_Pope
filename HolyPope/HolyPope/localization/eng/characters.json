@@ -1,0 +1,16 @@
+{
+    "HOLYPOPE-HOLY_POPE.title": "Holy Pope",
+    "HOLYPOPE-HOLY_POPE.titleObject": "the Holy Pope",
+    "HOLYPOPE-HOLY_POPE.description": "A blessed warrior wielding divine relics.",
+    "HOLYPOPE-HOLY_POPE.pronounObject": "him",
+    "HOLYPOPE-HOLY_POPE.possessiveAdjective": "his",
+    "HOLYPOPE-HOLY_POPE.pronounPossessive": "his",
+    "HOLYPOPE-HOLY_POPE.pronounSubject": "he",
+    "HOLYPOPE-HOLY_POPE.goldMonologue": "Gold blesses the faithful.",
+    "HOLYPOPE-HOLY_POPE.eventDeathPrevention": "The divine will not be denied.",
+    "HOLYPOPE-HOLY_POPE.aromaPrinciple": "Holiness is strength.",
+    "HOLYPOPE-HOLY_POPE.cardsModifierTitle": "Holy",
+    "HOLYPOPE-HOLY_POPE.cardsModifierDescription": "Blessed by the divine.",
+    "HOLYPOPE-HOLY_POPE.banter.alive.endTurnPing": "End your turn, faithful.",
+    "HOLYPOPE-HOLY_POPE.banter.dead.endTurnPing": "The Pope has fallen silent."
+}
