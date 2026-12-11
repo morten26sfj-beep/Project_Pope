@@ -1,6 +1,8 @@
 {
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.char": "The Holy Pope approaches.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.next": "Let us see if faith can withstand the end.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-1r.ancient": "An ancient foe rises.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-attack": "Strike!!"
+    "HOLYPOPE-HOLY_POWER.title": "Holy",
+    "HOLYPOPE-HOLY_POWER.description": "Increases Block from cards by {Amount}.",
+    "HOLYPOPE-HOLY_POWER.smartDescription": "Increases Block from cards by {Amount}.",
+    "HOLYPOPE-UNHOLY_POWER.title": "Unholy",
+    "HOLYPOPE-UNHOLY_POWER.description": "Increases damage from attacks by {Amount}.",
+    "HOLYPOPE-UNHOLY_POWER.smartDescription": "Increases damage from attacks by {Amount}."
 }

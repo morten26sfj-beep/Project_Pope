@@ -1,6 +1,12 @@
 {
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.char": "The Holy Pope approaches.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.next": "Let us see if faith can withstand the end.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-1r.ancient": "An ancient foe rises.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-attack": "Strike!"
+    "HOLYPOPE-HOLY_POPE_STRIKE.title": "Strike",
+    "HOLYPOPE-HOLY_POPE_STRIKE.description": "Deal {Damage:diff()} damage.",
+    "HOLYPOPE-HOLY_POPE_DEFEND.title": "Defend",
+    "HOLYPOPE-HOLY_POPE_DEFEND.description": "Gain {Block:diff()} Block.",
+    "HOLYPOPE-PRAYER.title": "Prayer",
+    "HOLYPOPE-PRAYER.description": "Gain {Block:diff()} Block.\nGain {HolyAmount:diff()} Holy.",
+    "HOLYPOPE-SMITE.title": "Smite",
+    "HOLYPOPE-SMITE.description": "Deal {Damage:diff()} damage.",
+    "HOLYPOPE-BAPTIZE.title": "Baptize",
+    "HOLYPOPE-BAPTIZE.description": "Offer all Holy. Gain 1 Strength and 1 Dexterity per 2 Offered."
 }

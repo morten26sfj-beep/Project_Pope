@@ -1,11 +1,14 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils.NodeFactories;
+using HolyPope.HolyPopeCode.Cards;
 using HolyPope.HolyPopeCode.Extensions;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
+
+
 
 namespace HolyPope.HolyPopeCode.Character;
 
@@ -19,18 +22,17 @@ public class HolyPope : PlaceholderCharacterModel
     public override CharacterGender Gender => CharacterGender.Neutral;
     public override int StartingHp => 70;
     
-    public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>()
-    ];
+public override IEnumerable<CardModel> StartingDeck =>
+[
+    ModelDb.Card<HolyPopeStrike>(),
+    ModelDb.Card<HolyPopeStrike>(),
+    ModelDb.Card<HolyPopeStrike>(),
+    ModelDb.Card<HolyPopeDefend>(),
+    ModelDb.Card<HolyPopeDefend>(),
+    ModelDb.Card<HolyPopeDefend>(),
+    ModelDb.Card<HolyPopeDefend>(),
+    ModelDb.Card<Prayer>(),
+];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
