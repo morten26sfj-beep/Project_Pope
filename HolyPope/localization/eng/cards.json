@@ -1,12 +1,23 @@
+
 {
     "HOLYPOPE-HOLY_POPE_STRIKE.title": "Strike",
     "HOLYPOPE-HOLY_POPE_STRIKE.description": "Deal {Damage:diff()} damage.",
+
     "HOLYPOPE-HOLY_POPE_DEFEND.title": "Defend",
     "HOLYPOPE-HOLY_POPE_DEFEND.description": "Gain {Block:diff()} Block.",
+
     "HOLYPOPE-PRAYER.title": "Prayer",
     "HOLYPOPE-PRAYER.description": "Gain {Block:diff()} Block.\nGain {HolyAmount:diff()} Holy.",
+
     "HOLYPOPE-SMITE.title": "Smite",
     "HOLYPOPE-SMITE.description": "Deal {Damage:diff()} damage.",
+
     "HOLYPOPE-BAPTIZE.title": "Baptize",
-    "HOLYPOPE-BAPTIZE.description": "Offer all Holy. Gain 1 Strength and 1 Dexterity per 2 Offered."
+    "HOLYPOPE-BAPTIZE.description": "Offer all Holy. Gain 1 Strength and 1 Dexterity per 2 Offered.",
+
+    "HOLYPOPE-NINE_TAILS.title": "Nine Tails",
+    "HOLYPOPE-NINE_TAILS.description": "Deal {Damage:diff()} damage to an enemy. Take {SelfDamage:diff()} damage. Gain {HolyPower:diff()} Holy Power.",
+
+    "HOLYPOPE-HOLY_WATER.title": "Holy Water",
+    "HOLYPOPE-HOLY_WATER.description": "Deal 3 damage to a random enemy X times. Gain 1 Holy Power for each hit that deals unblocked damage."
 }

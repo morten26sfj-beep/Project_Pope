@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Assets;
 
 namespace HolyPope.HolyPopeCode.Character;
 
@@ -23,12 +24,14 @@ public class HolyPope : PlaceholderCharacterModel
     public override int StartingHp => 70;
 
     // Use the custom PNG for the in-combat character visual.
-    public override NCreatureVisuals? CreateCustomVisuals()
-    {
-        return GodotUtils.CreatureVisualsFromImage(
+public override NCreatureVisuals? CreateCustomVisuals()
+{
+    return NodeFactory<NCreatureVisuals>.CreateFromResource(
+        PreloadManager.Cache.GetTexture2D(
             "res://HolyPope/images/Charui/HolyPope.png"
-        );
-    }
+        )
+    );
+}
 
     public override IEnumerable<CardModel> StartingDeck =>
     [

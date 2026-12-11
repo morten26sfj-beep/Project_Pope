@@ -16,13 +16,16 @@ public class HolyPopeStrike : HolyPopeCard
 
     public override IEnumerable<CardTag> Tags => [CardTag.Strike];
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target)
-            .Execute(choiceContext);
-    }
+protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+{
+    if (cardPlay.Target is not { } target)
+        return;
+
+    await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        .FromCard(this, cardPlay)
+        .Targeting(target)
+        .Execute(choiceContext);
+}
 
     protected override void OnUpgrade()
     {
