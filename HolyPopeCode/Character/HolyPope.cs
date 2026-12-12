@@ -9,7 +9,6 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Combat;
-using MegaCrit.Sts2.Core.Assets;
 
 namespace HolyPope.HolyPopeCode.Character;
 
@@ -21,18 +20,15 @@ public class HolyPope : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Neutral;
-    public override int StartingHp => 70;
+    public override int StartingHp => 55;
 
     // Use the custom PNG for the in-combat character visual.
 public override NCreatureVisuals? CreateCustomVisuals()
 {
     return NodeFactory<NCreatureVisuals>.CreateFromResource(
-        PreloadManager.Cache.GetTexture2D(
-            "res://HolyPope/images/Charui/HolyPope.png"
-        )
+        "res://HolyPope/images/charui/HolyPope_small.png"
     );
 }
-
     public override IEnumerable<CardModel> StartingDeck =>
     [
         ModelDb.Card<HolyPopeStrike>(),
@@ -71,5 +67,7 @@ public override NCreatureVisuals? CreateCustomVisuals()
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
+public override string CustomCharacterSelectBg =>
+    "res://HolyPope/images/scenes/char_select_bg_holy_pope.tscn";
     public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
 }
