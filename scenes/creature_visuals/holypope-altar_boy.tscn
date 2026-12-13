@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://HolyPope/images/monsters/altar_boy/Altarling_small.png" id="1_altarling"]
+
+[node name="AltarBoy" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -60)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_altarling")
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+offset_left = -27.0
+offset_top = -117.0
+offset_right = 27.0
+offset_bottom = -3.0
+mouse_filter = 2
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -60)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -140)

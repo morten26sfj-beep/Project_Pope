@@ -1,5 +1,4 @@
 
-using Godot;
 using HolyPope.HolyPopeCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,23 +15,36 @@ public class Smite : HolyPopeCard
     }
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(7, ValueProp.Move)];
+    [
+        new CalculationBaseVar(7),
+        new ExtraDamageVar(1),
+        new CalculatedDamageVar(ValueProp.Move)
+            .WithMultiplier((card, target) =>
+                card.Owner.Creature.GetPower<HolyPower>()?.Amount ?? 0)
+    ];
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
     {
-        int holyPower = Owner.Creature.GetPower<HolyPower>()?.Amount ?? 0;
-        int totalDamage = (int)DynamicVars.Damage.BaseValue + holyPower;
+        if (cardPlay.Target is not { } target)
+            return;
 
-        GD.Print($"SMITE DEBUG: Holy Power = {holyPower}, Total Damage = {totalDamage}");
+        var damageVar = DynamicVars["CalculatedDamage"] as CalculatedDamageVar;
 
-        await DamageCmd.Attack(totalDamage)
+        if (damageVar is null)
+            throw new InvalidOperationException("Smite's calculated damage variable was not found.");
+
+        damageVar.Calculate(target);
+
+        await DamageCmd.Attack(damageVar)
             .FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target!)
+            .Targeting(target)
             .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars["ExtraDamage"].UpgradeValueBy(1);
     }
 }

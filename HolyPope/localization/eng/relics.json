@@ -2,5 +2,12 @@
     "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.char": "The Holy Pope approaches.",
     "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.next": "Let us see if faith can withstand the end.",
     "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-1r.ancient": "An ancient foe rises.",
-    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-attack": "Strike!"
+    "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-attack": "Strike!",
+"HOLYPOPE-HOLY_POPE_BIBLE.title": "Holy Pope's Bible",
+"HOLYPOPE-HOLY_POPE_BIBLE.description": "At the start of each combat, gain 1 Holy Power.",
+"HOLYPOPE-HOLY_POPE_BIBLE.flavor": "The holy word shall guide you.",
+    "HOLYPOPE-BIBLE.talk.HOLYPOPE-HOLY_POPE.0-0r.char": "The Holy Pope opens his Bible.",
+    "HOLYPOPE-BIBLE.talk.HOLYPOPE-HOLY_POPE.0-0r.next": "The words of the Lord empower me.",
+    "HOLYPOPE-BIBLE.talk.HOLYPOPE-HOLY_POPE.0-1r.char": "The Holy Pope reads from his Bible.",
+    "HOLYPOPE-BIBLE.talk.HOLYPOPE-HOLY_POPE.0-1r.next": "Faith is my shield and my sword."
 }

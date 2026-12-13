@@ -3,6 +3,7 @@ using BaseLib.Utils;
 using BaseLib.Utils.NodeFactories;
 using HolyPope.HolyPopeCode.Cards;
 using HolyPope.HolyPopeCode.Extensions;
+using HolyPope.HolyPopeCode.Relics;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
@@ -39,12 +40,13 @@ public override NCreatureVisuals? CreateCustomVisuals()
         ModelDb.Card<HolyPopeDefend>(),
         ModelDb.Card<HolyPopeDefend>(),
         ModelDb.Card<Prayer>(),
+        ModelDb.Card<CallTheAltarBoy>(),
     ];
 
-    public override IReadOnlyList<RelicModel> StartingRelics =>
-    [
-        ModelDb.Relic<BurningBlood>()
-    ];
+public override IReadOnlyList<RelicModel> StartingRelics =>
+[
+    ModelDb.Relic<HolyPopeBible>()
+];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<HolyPopeCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<HolyPopeRelicPool>();

@@ -3,6 +3,7 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
 
+
 namespace HolyPope.HolyPopeCode;
 
 //You're recommended but not required to keep all your code in this package and all your assets in the HolyPope folder.
@@ -24,5 +25,6 @@ public partial class MainFile : Node
         Harmony harmony = new(ModId);
 
         harmony.PatchAll(assembly);
+        Logger.Info("HolyPope Harmony patches applied.");
     }
 }

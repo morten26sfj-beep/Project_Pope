@@ -1,8 +1,16 @@
+
 {
-    "HOLYPOPE-HOLY_POWER.title": "Holy",
-    "HOLYPOPE-HOLY_POWER.description": "Increases Block from cards by {Amount}.",
-    "HOLYPOPE-HOLY_POWER.smartDescription": "Increases Block from cards by {Amount}.",
-    "HOLYPOPE-UNHOLY_POWER.title": "Unholy",
-    "HOLYPOPE-UNHOLY_POWER.description": "Increases damage from attacks by {Amount}.",
-    "HOLYPOPE-UNHOLY_POWER.smartDescription": "Increases damage from attacks by {Amount}."
+    "HOLYPOPE-HOLY_POWER.title": "Holy Power",
+    "HOLYPOPE-HOLY_POWER.description": "Divine energy that empowers Holy cards.",
+    "HOLYPOPE-HOLY_POWER.smartDescription": "Divine energy that empowers Holy cards.",
+
+
+  "HOLYPOPE-ALTAR_BOY_PERSISTENCE_POWER.title": "Persistence",
+  "HOLYPOPE-ALTAR_BOY_PERSISTENCE_POWER.description": "This creature remains in combat after death.",
+  "HOLYPOPE-ALTAR_BOY_PERSISTENCE_POWER.smartDescription": "Remains in combat after death.",
+
+
+    "HOLYPOPE-UNHOLY_POWER.title": "Unholy Power",
+    "HOLYPOPE-UNHOLY_POWER.description": "Sinful energy that empowers Unholy cards.",
+    "HOLYPOPE-UNHOLY_POWER.smartDescription": "Sinful energy that empowers Unholy cards."
 }

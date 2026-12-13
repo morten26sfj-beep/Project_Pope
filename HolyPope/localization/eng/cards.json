@@ -19,5 +19,8 @@
     "HOLYPOPE-NINE_TAILS.description": "Deal {Damage:diff()} damage to an enemy. Take {SelfDamage:diff()} damage. Gain {HolyPower:diff()} Holy Power.",
 
     "HOLYPOPE-HOLY_WATER.title": "Holy Water",
-    "HOLYPOPE-HOLY_WATER.description": "Deal 3 damage to a random enemy X times. Gain 1 Holy Power for each hit that deals unblocked damage."
+    "HOLYPOPE-HOLY_WATER.description": "Deal 3 damage to a random enemy X times. Gain 1 Holy Power for each hit that deals unblocked damage.",
+
+"HOLYPOPE-CALL_THE_ALTAR_BOY.title": "Call the Altar Boy",
+"HOLYPOPE-CALL_THE_ALTAR_BOY.description": "Summon an Altar Boy with 5 HP."
 }
