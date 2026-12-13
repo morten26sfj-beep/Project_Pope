@@ -24,12 +24,17 @@ public class HolyPope : PlaceholderCharacterModel
     public override int StartingHp => 55;
 
     // Use the custom PNG for the in-combat character visual.
-public override NCreatureVisuals? CreateCustomVisuals()
-{
-    return NodeFactory<NCreatureVisuals>.CreateFromResource(
-        "res://HolyPope/images/charui/HolyPope_small.png"
-    );
-}
+    public override NCreatureVisuals? CreateCustomVisuals()
+    {
+        var visuals = NodeFactory<NCreatureVisuals>.CreateFromResource(
+            "res://HolyPope/images/charui/HolyPope_small.png"
+        );
+        if (visuals?.GetNodeOrNull<Sprite2D>("Visuals") is { } sprite)
+            sprite.FlipH = true;
+
+        return visuals;
+    }
+
     public override IEnumerable<CardModel> StartingDeck =>
     [
         ModelDb.Card<HolyPopeStrike>(),

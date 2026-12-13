@@ -1,4 +1,10 @@
 {
+    "HOLYPOPE-CROWN_OF_THORNS.title": "Crown of Thorns",
+    "HOLYPOPE-CROWN_OF_THORNS.description": "After each of your attacks, apply 1 [gold]Bleed[/gold] to each enemy hit.",
+    "HOLYPOPE-CROWN_OF_THORNS.flavor": "Even a glancing blow leaves a mark.",
+    "HOLYPOPE-LAMBS_HEAD.title": "Lamb's Head",
+    "HOLYPOPE-LAMBS_HEAD.description": "At the end of your turn, gain 1 [gold]Unholy Power[/gold].",
+    "HOLYPOPE-LAMBS_HEAD.flavor": "Each night, it whispers another name.",
     "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.char": "The Holy Pope approaches.",
     "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-0r.next": "Let us see if faith can withstand the end.",
     "THE_ARCHITECT.talk.HOLYPOPE-HOLY_POPE.0-1r.ancient": "An ancient foe rises.",

@@ -1,5 +1,47 @@
 
 {
+    "HOLYPOPE-HOLY_NOVA.title": "Holy Nova",
+    "HOLYPOPE-HOLY_NOVA.description": "Deal {Damage:diff()} damage to ALL enemies.",
+
+    "HOLYPOPE-BLASPHEMY.title": "Blasphemy",
+    "HOLYPOPE-BLASPHEMY.description": "Deal {Damage:diff()} damage.\nGain {UnholyPower:diff()} [gold]Unholy Power[/gold].",
+
+    "HOLYPOPE-DIVINE_PROTECTION.title": "Divine Protection",
+    "HOLYPOPE-DIVINE_PROTECTION.description": "Gain {CalculatedBlock:diff()} [gold]Block[/gold].\nGain 1 additional [gold]Block[/gold] per [gold]Holy Power[/gold].",
+
+    "HOLYPOPE-TOUCH_OF_SIN.title": "Touch of Sin",
+    "HOLYPOPE-TOUCH_OF_SIN.description": "Each living Altar Boy you control deals {PetDamage:diff()} damage to an enemy.",
+
+    "HOLYPOPE-VESPERS.title": "Vespers",
+    "HOLYPOPE-VESPERS.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw 1 card.",
+
+    "HOLYPOPE-STIGMATA.title": "Stigmata",
+    "HOLYPOPE-STIGMATA.description": "Deal {Damage:diff()} damage.\nApply {BleedPower:diff()} [gold]Bleed[/gold].",
+
+    "HOLYPOPE-INQUISITION.title": "Inquisition",
+    "HOLYPOPE-INQUISITION.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage per [gold]Bleed[/gold] on the enemy.",
+
+    "HOLYPOPE-TITHE.title": "Tithe",
+    "HOLYPOPE-TITHE.description": "Offer 1 [gold]Holy Power[/gold].\nGain {Energy:energyIcons()} and 1 [gold]Unholy Power[/gold].",
+
+    "HOLYPOPE-THE_RAPTURE.title": "The Rapture",
+    "HOLYPOPE-THE_RAPTURE.description": "Deal {Damage:diff()} damage to ALL enemies.\nGain {ExecutePower:diff()} [gold]Execute[/gold].",
+
+    "HOLYPOPE-CONFESSION.title": "Confession",
+    "HOLYPOPE-CONFESSION.description": "Your current and future Altar Boys gain {ConfessionPower:diff()} Max HP. Living Altar Boys heal by the same amount.",
+
+    "HOLYPOPE-SANCTUARY.title": "Sanctuary",
+    "HOLYPOPE-SANCTUARY.description": "At the start of your turn, heal ALL living players and pets for 1 HP.",
+
+    "HOLYPOPE-PREACH.title": "Preach",
+    "HOLYPOPE-PREACH.description": "Draw {Cards:diff()} cards.\nIf you have at least 2 living Altar Boys when played, draw {DrawCardsNextTurnPower:diff()} extra {DrawCardsNextTurnPower:plural:card|cards} next turn.",
+
+    "HOLYPOPE-HOLY_LIGHT.title": "Holy Light",
+    "HOLYPOPE-HOLY_LIGHT.description": "Offer all your [gold]Holy Power[/gold].\nHeal a player and their living Altar Boys for {BaseHeal:diff()} HP plus 1 HP per 2 offered.",
+
+    "HOLYPOPE-EYE_FOR_AN_EYE.title": "Eye for an Eye",
+    "HOLYPOPE-EYE_FOR_AN_EYE.description": "After an enemy attacks, deal damage back to it equal to the HP your Altar Boys lost from that attack.",
+
     "HOLYPOPE-HOLY_POPE_STRIKE.title": "Strike",
     "HOLYPOPE-HOLY_POPE_STRIKE.description": "Deal {Damage:diff()} damage.",
 
@@ -10,10 +52,25 @@
     "HOLYPOPE-PRAYER.description": "Gain {Block:diff()} Block.\nGain {HolyAmount:diff()} Holy.",
 
     "HOLYPOPE-SMITE.title": "Smite",
-    "HOLYPOPE-SMITE.description": "Deal {Damage:diff()} damage.",
+    "HOLYPOPE-SMITE.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage per [gold]Holy Power[/gold].",
 
     "HOLYPOPE-BAPTIZE.title": "Baptize",
-    "HOLYPOPE-BAPTIZE.description": "Offer all Holy. Gain 1 Strength and 1 Dexterity per 2 Offered.",
+    "HOLYPOPE-BAPTIZE.description": "Requires at least 2 Holy Power.\nOffer all your Holy Power. Give a player 1 Strength and 1 Dexterity for every 2 offered.",
+
+    "HOLYPOPE-BLOODY_MARY.title": "Bloody Mary",
+    "HOLYPOPE-BLOODY_MARY.description": "Requires 3 combined HP.\nSacrifice all your Altar Boys. Gain {UnholyPower:diff()} [gold]Unholy Power[/gold] for every 3 HP sacrificed.",
+
+    "HOLYPOPE-HAND_OF_GOD.title": "Hand of God",
+    "HOLYPOPE-HAND_OF_GOD.description": "Gain {ExecutePower:diff()} [gold]Execute[/gold].",
+
+    "HOLYPOPE-CONDEMN.title": "Condemn",
+    "HOLYPOPE-CONDEMN.description": "Apply 1 [gold]Weak[/gold], 1 [gold]Frail[/gold], and 1 [gold]Vulnerable[/gold].",
+
+    "HOLYPOPE-RITUAL_DAGGER.title": "Ritual Dagger",
+    "HOLYPOPE-RITUAL_DAGGER.description": "Offer 1 [gold]Unholy Power[/gold].\nDeal {Damage:diff()} damage and apply {BleedPower:diff()} [gold]Bleed[/gold].{IfUpgraded:show:\nRepeat the hit and [gold]Bleed[/gold] once.}",
+
+    "HOLYPOPE-MARTYRDOM.title": "Martyrdom",
+    "HOLYPOPE-MARTYRDOM.description": "Whenever you deal unblocked damage to yourself, gain {HolyPower:diff()} [gold]Holy Power[/gold].",
 
     "HOLYPOPE-NINE_TAILS.title": "Nine Tails",
     "HOLYPOPE-NINE_TAILS.description": "Deal {Damage:diff()} damage to an enemy. Take {SelfDamage:diff()} damage. Gain {HolyPower:diff()} Holy Power.",
@@ -21,6 +78,9 @@
     "HOLYPOPE-HOLY_WATER.title": "Holy Water",
     "HOLYPOPE-HOLY_WATER.description": "Deal 3 damage to a random enemy X times. Gain 1 Holy Power for each hit that deals unblocked damage.",
 
-"HOLYPOPE-CALL_THE_ALTAR_BOY.title": "Call the Altar Boy",
-"HOLYPOPE-CALL_THE_ALTAR_BOY.description": "Summon an Altar Boy with 5 HP."
+    "HOLYPOPE-CALL_THE_ALTAR_BOY.title": "Call the Altar Boy",
+    "HOLYPOPE-CALL_THE_ALTAR_BOY.description": "Summon an Altar Boy with 5 HP.",
+
+    "HOLYPOPE-CALL_THE_CONGREGATION.title": "Call the Congregation",
+    "HOLYPOPE-CALL_THE_CONGREGATION.description": "Revive or summon Altar Boys until you have 3.\nGain 1 [gold]Holy Power[/gold] for each revived or summoned."
 }

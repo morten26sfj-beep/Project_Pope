@@ -1,5 +1,17 @@
 
 {
+    "HOLYPOPE-EYE_FOR_AN_EYE_POWER.title": "Eye for an Eye",
+    "HOLYPOPE-EYE_FOR_AN_EYE_POWER.description": "After an enemy attacks, deal 1 damage to it for each HP your Altar Boys lost from that attack.",
+    "HOLYPOPE-EYE_FOR_AN_EYE_POWER.smartDescription": "After an enemy attacks, deal [blue]{Amount}[/blue] damage to it for each HP your Altar Boys lost from that attack.",
+
+    "HOLYPOPE-CONFESSION_POWER.title": "Confession",
+    "HOLYPOPE-CONFESSION_POWER.description": "Your Altar Boys have increased Max HP this combat.",
+    "HOLYPOPE-CONFESSION_POWER.smartDescription": "Your Altar Boys have [blue]{Amount}[/blue] additional Max HP this combat.",
+
+    "HOLYPOPE-SANCTUARY_POWER.title": "Sanctuary",
+    "HOLYPOPE-SANCTUARY_POWER.description": "At the start of your turn, heal ALL living players and pets for 1 HP.",
+    "HOLYPOPE-SANCTUARY_POWER.smartDescription": "At the start of your turn, heal ALL living players and pets for [blue]{Amount}[/blue] HP.",
+
     "HOLYPOPE-HOLY_POWER.title": "Holy Power",
     "HOLYPOPE-HOLY_POWER.description": "Divine energy that empowers Holy cards.",
     "HOLYPOPE-HOLY_POWER.smartDescription": "Divine energy that empowers Holy cards.",
@@ -9,6 +21,18 @@
   "HOLYPOPE-ALTAR_BOY_PERSISTENCE_POWER.description": "This creature remains in combat after death.",
   "HOLYPOPE-ALTAR_BOY_PERSISTENCE_POWER.smartDescription": "Remains in combat after death.",
 
+
+    "HOLYPOPE-EXECUTE_POWER.title": "Execute",
+    "HOLYPOPE-EXECUTE_POWER.description": "Kill enemies below 1% of their Max HP per stack of [gold]Execute[/gold].",
+    "HOLYPOPE-EXECUTE_POWER.smartDescription": "Kill enemies below [blue]{Amount}%[/blue] of their Max HP.",
+
+    "HOLYPOPE-BLEED_POWER.title": "Bleed",
+    "HOLYPOPE-BLEED_POWER.description": "At the end of the players' turn, take damage equal to [gold]Bleed[/gold], ignoring [gold]Block[/gold]. Bleed does not decrease.",
+    "HOLYPOPE-BLEED_POWER.smartDescription": "At the end of the players' turn, take [blue]{Amount}[/blue] damage, ignoring [gold]Block[/gold]. Bleed does not decrease.",
+
+    "HOLYPOPE-MARTYRDOM_POWER.title": "Martyrdom",
+    "HOLYPOPE-MARTYRDOM_POWER.description": "Whenever you deal unblocked damage to yourself, gain [blue]1[/blue] [gold]Holy Power[/gold].",
+    "HOLYPOPE-MARTYRDOM_POWER.smartDescription": "Whenever you deal unblocked damage to yourself, gain [blue]{Amount}[/blue] [gold]Holy Power[/gold].",
 
     "HOLYPOPE-UNHOLY_POWER.title": "Unholy Power",
     "HOLYPOPE-UNHOLY_POWER.description": "Sinful energy that empowers Unholy cards.",
