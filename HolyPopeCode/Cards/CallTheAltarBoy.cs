@@ -13,7 +13,7 @@ namespace HolyPope.HolyPopeCode.Cards;
 public class CallTheAltarBoy : HolyPopeCard, ITranscendenceCard
 {
     public CallTheAltarBoy()
-        : base(2, CardType.Skill, CardRarity.Basic, TargetType.Self)
+        : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
     {
     }
 
