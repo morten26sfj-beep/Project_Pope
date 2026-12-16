@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,18 +16,38 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HolyPope.HolyPopeCode.Patches;
 
-
-internal sealed class AltarBoyDamageContext
+/// <summary>
+/// How one Pope's incoming damage is split between his Altar Boys.
+/// </summary>
+internal sealed class AltarBoyPopeShare
 {
     public required Creature Pope { get; init; }
 
+    // The Altar Boy the game itself redirects to (the newest one).
     public Creature? FirstTarget { get; set; }
 
     public decimal FirstShare { get; set; }
 
+    // The other Altar Boys, hit afterwards by this patch.
+    public List<(Creature Target, decimal Amount)> AdditionalHits { get; } = new();
+}
+
+/// <summary>
+/// State for one CreatureCmd.Damage call. Enemy attacks target ALL players,
+/// so in multiplayer one call can hit several Popes. Each gets his own split.
+/// </summary>
+internal sealed class AltarBoyDamageContext
+{
+    // A List (not a Dictionary) so the order is the same on every client.
+    public List<AltarBoyPopeShare> Popes { get; } = new();
+
     public bool IsRedirecting { get; set; }
 
-    public List<(Creature Target, decimal Amount)> AdditionalHits { get; } = new();
+    public AltarBoyPopeShare? GetShare(Creature pope)
+        => Popes.FirstOrDefault(share => share.Pope == pope);
+
+    public AltarBoyPopeShare? GetShareByFirstTarget(Creature altarBoy)
+        => Popes.FirstOrDefault(share => share.FirstTarget == altarBoy);
 }
 
 [HarmonyPatch]
@@ -43,6 +62,8 @@ public static class AltarBoyDamageSharingPatch
 
     internal static AltarBoyDamageContext? ActiveContext => Current.Value;
 
+    internal static bool HasLivingAltarBoys(Creature pope)
+        => pope.Pets.Any(pet => pet.Monster is AltarBoy && pet.IsAlive);
 
     private static MethodBase TargetMethod()
     {
@@ -74,22 +95,27 @@ public static class AltarBoyDamageSharingPatch
         var targetList = targets.ToList();
         targets = targetList;
 
-        if (targetList.Count != 1)
-            return;
+        // Enemy attacks target every player at once (one target in single
+        // player, several in multiplayer). Set up a split for every Pope
+        // in the list who is hit by an enemy and has a living Altar Boy.
+        var context = new AltarBoyDamageContext();
 
-        Creature pope = targetList[0];
-
-        if (!pope.IsPlayer || dealer.Side == pope.Side)
-            return;
-
-        if (!pope.Pets.Any(pet =>
-                pet.Monster is AltarBoy && pet.IsAlive))
-            return;
-
-        var context = new AltarBoyDamageContext
+        foreach (var target in targetList)
         {
-            Pope = pope
-        };
+            if (!target.IsPlayer || dealer.Side == target.Side)
+                continue;
+
+            if (!HasLivingAltarBoys(target))
+                continue;
+
+            if (context.GetShare(target) != null)
+                continue;
+
+            context.Popes.Add(new AltarBoyPopeShare { Pope = target });
+        }
+
+        if (context.Popes.Count == 0)
+            return;
 
         Current.Value = context;
         __state = context;
@@ -134,58 +160,61 @@ public static class AltarBoyDamageSharingPatch
         {
             var results = (await originalTask).ToList();
 
-            if (context.AdditionalHits.Count == 0)
+            if (context.Popes.All(share => share.AdditionalHits.Count == 0))
                 return results;
 
             context.IsRedirecting = true;
 
-            // Damage the other Altar Boys absorb past their remaining HP.
-            // The game only forwards overflow for the first (vanilla) target,
-            // so the overflow from these extra hits is collected here.
-            decimal overflowToPope = 0m;
-
-            foreach (var hit in context.AdditionalHits)
+            foreach (var share in context.Popes)
             {
-                if (hit.Amount <= 0)
-                    continue;
+                // Damage the other Altar Boys couldn't absorb. The game only
+                // forwards overflow for its own redirect target, so the
+                // overflow from these extra hits is collected here.
+                decimal overflowToPope = 0m;
 
-                // Died in the meantime: their whole share goes to the Pope.
-                if (hit.Target.IsDead)
+                foreach (var hit in share.AdditionalHits)
                 {
-                    overflowToPope += hit.Amount;
-                    continue;
+                    if (hit.Amount <= 0)
+                        continue;
+
+                    // Died in the meantime: his whole share goes to the Pope.
+                    if (hit.Target.IsDead)
+                    {
+                        overflowToPope += hit.Amount;
+                        continue;
+                    }
+
+                    var additionalResults = (await CreatureCmd.Damage(
+                        choiceContext,
+                        new[] { hit.Target },
+                        hit.Amount,
+                        props | ValueProp.Unblockable,
+                        dealer,
+                        cardSource,
+                        cardPlay)).ToList();
+
+                    overflowToPope += additionalResults
+                        .Where(result => result.Receiver == hit.Target)
+                        .Sum(result => result.OverkillDamage);
+
+                    results.AddRange(additionalResults);
                 }
 
-                var additionalResults = (await CreatureCmd.Damage(
-                    choiceContext,
-                    new[] { hit.Target },
-                    hit.Amount,
-                    props | ValueProp.Unblockable,
-                    dealer,
-                    cardSource,
-                    cardPlay)).ToList();
+                // The Pope's Block was already used up on the original hit,
+                // so the overflow goes straight to his HP.
+                if (overflowToPope > 0 && share.Pope.IsAlive)
+                {
+                    var popeResults = await CreatureCmd.Damage(
+                        choiceContext,
+                        new[] { share.Pope },
+                        overflowToPope,
+                        props | ValueProp.Unblockable,
+                        dealer,
+                        cardSource,
+                        cardPlay);
 
-                overflowToPope += additionalResults
-                    .Where(result => result.Receiver == hit.Target)
-                    .Sum(result => result.OverkillDamage);
-
-                results.AddRange(additionalResults);
-            }
-
-            // Pope's Block was already used up on the original hit,
-            // so the overflow goes straight to his HP.
-            if (overflowToPope > 0 && context.Pope.IsAlive)
-            {
-                var popeResults = await CreatureCmd.Damage(
-                    choiceContext,
-                    new[] { context.Pope },
-                    overflowToPope,
-                    props | ValueProp.Unblockable,
-                    dealer,
-                    cardSource,
-                    cardPlay);
-
-                results.AddRange(popeResults);
+                    results.AddRange(popeResults);
+                }
             }
 
             return results;
@@ -213,13 +242,18 @@ internal static class AltarBoyDamageTargetPatch
 
         if (context == null ||
             context.IsRedirecting ||
-            originalTarget != context.Pope ||
             amount <= 0)
         {
             return true;
         }
 
-        var altarBoys = context.Pope.Pets
+        // Called once per target. Only split for a Pope set up in Prefix.
+        var share = context.GetShare(originalTarget);
+
+        if (share == null)
+            return true;
+
+        var altarBoys = share.Pope.Pets
             .Where(pet => pet.Monster is AltarBoy && pet.IsAlive)
             .ToList();
 
@@ -244,15 +278,16 @@ internal static class AltarBoyDamageTargetPatch
         // The newest boy always has the biggest share, so he takes the
         // vanilla hit. The game then forwards his overflow to the Pope.
         int newest = count - 1;
-        context.FirstTarget = altarBoys[newest];
-        context.FirstShare = ShareFor(newest);
+        share.FirstTarget = altarBoys[newest];
+        share.FirstShare = ShareFor(newest);
+        share.AdditionalHits.Clear();
 
         for (int i = 0; i < newest; i++)
         {
-            int share = ShareFor(i);
+            int boyShare = ShareFor(i);
 
-            if (share > 0)
-                context.AdditionalHits.Add((altarBoys[i], share));
+            if (boyShare > 0)
+                share.AdditionalHits.Add((altarBoys[i], boyShare));
         }
 
         __result = altarBoys[newest];
@@ -303,11 +338,13 @@ internal static class AltarBoyRedirectedHpLossPatch
             return false;
         }
 
-        if (!context.IsRedirecting &&
-            phases == HpLossHookPhase.AfterOsty &&
-            ReferenceEquals(target, context.FirstTarget))
+        if (!context.IsRedirecting && phases == HpLossHookPhase.AfterOsty)
         {
-            amount = context.FirstShare;
+            // The newest Altar Boy only takes his own share, not the full hit.
+            var share = context.GetShareByFirstTarget(target);
+
+            if (share != null)
+                amount = share.FirstShare;
         }
 
         return true;
