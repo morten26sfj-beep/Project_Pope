@@ -1,4 +1,3 @@
-
 using BaseLib.Abstracts;
 using HolyPope.HolyPopeCode.Monsters;
 using HolyPope.HolyPopeCode.Powers;
@@ -74,10 +73,5 @@ public class CallTheAltarBoy : HolyPopeCard, ITranscendenceCard
         }
 
         return true;
-    }
-
-    protected override void OnUpgrade()
-    {
-        EnergyCost.UpgradeBy(-1);
     }
 }
