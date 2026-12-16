@@ -17,43 +17,67 @@ public class CallTheAltarBoy : HolyPopeCard, ITranscendenceCard
     {
     }
 
-    public CardModel GetTranscendenceTransformedCard() => ModelDb.Card<CallTheCongregation>();
-
-    protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-        => SummonOrRevive(choiceContext, Owner);
+    public CardModel GetTranscendenceTransformedCard()
+        => ModelDb.Card<CallTheCongregation>();
 
     internal const int MaxAltarBoys = 3;
 
-    internal static async Task<bool> SummonOrRevive(PlayerChoiceContext choiceContext, Player owner)
+    private int SummonAmount => IsUpgraded ? 2 : 1;
+
+    protected override Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
+        => SummonOrRevive(choiceContext, Owner, SummonAmount);
+
+    internal static async Task<bool> SummonOrRevive(
+        PlayerChoiceContext choiceContext,
+        Player owner,
+        int summonAmount = 1)
     {
         var altarBoys = owner.Creature.Pets
             .Where(pet => pet.Monster is AltarBoy)
             .ToList();
 
-        // Revive the first dead Altar Boy.
-        var deadAltarBoy = altarBoys.FirstOrDefault(pet => pet.IsDead);
-
-        if (deadAltarBoy != null)
+        for (int i = 0; i < summonAmount; i++)
         {
-            owner.PlayerCombatState?.AddPetInternal(deadAltarBoy);
-            await CreatureCmd.Heal(deadAltarBoy, deadAltarBoy.MaxHp);
-            return deadAltarBoy.IsAlive;
+            // Revive the first dead Altar Boy.
+            var deadAltarBoy = altarBoys.FirstOrDefault(pet => pet.IsDead);
+
+            if (deadAltarBoy != null)
+            {
+                owner.PlayerCombatState?.AddPetInternal(deadAltarBoy);
+
+                await CreatureCmd.Heal(
+                    deadAltarBoy,
+                    deadAltarBoy.MaxHp
+                );
+
+                continue;
+            }
+
+            // Maximum of three Altar Boys in total.
+            if (altarBoys.Count >= MaxAltarBoys)
+                break;
+
+            // Summon a new Altar Boy.
+            var newAltarBoy = await PlayerCmd.AddPet<AltarBoy>(owner);
+
+            altarBoys.Add(newAltarBoy);
+
+            await PowerCmd.Apply<AltarBoyPersistencePower>(
+                choiceContext,
+                newAltarBoy,
+                1m,
+                null,
+                null
+            );
         }
 
-        // Maximum of three Altar Boys in total.
-        if (altarBoys.Count >= MaxAltarBoys)
-            return false;
+        return true;
+    }
 
-        // No dead Altar Boys: summon a new one.
-        var newAltarBoy = await PlayerCmd.AddPet<AltarBoy>(owner);
-
-        await PowerCmd.Apply<AltarBoyPersistencePower>(
-            choiceContext,
-            newAltarBoy,
-            1m,
-            null,
-            null
-        );
-        return newAltarBoy.IsAlive;
+    protected override void OnUpgrade()
+    {
+        EnergyCost.UpgradeBy(-1);
     }
 }
