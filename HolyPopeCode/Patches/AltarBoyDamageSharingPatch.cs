@@ -115,6 +115,10 @@ public static class AltarBoyDamageSharingPatch
             dealer,
             cardSource,
             cardPlay);
+
+        // The game task and wrapper captured this context; keep it out of later caller damage actions.
+        if (ReferenceEquals(Current.Value, __state))
+            Current.Value = null;
     }
 
     private static async Task<IEnumerable<DamageResult>> FinishDamageSharing(
@@ -144,7 +148,7 @@ public static class AltarBoyDamageSharingPatch
                     choiceContext,
                     new[] { hit.Target },
                     hit.Amount,
-                    props,
+                    props | ValueProp.Unblockable,
                     dealer,
                     cardSource,
                     cardPlay);
@@ -243,7 +247,9 @@ internal static class AltarBoyRedirectedHpLossPatch
 {
     [HarmonyPrefix]
     private static bool Prefix(
-        object[] __args,
+        Creature target,
+        ref decimal amount,
+        HpLossHookPhase phases,
         ref decimal __result,
         ref IEnumerable<AbstractModel> modifiers)
     {
@@ -252,33 +258,18 @@ internal static class AltarBoyRedirectedHpLossPatch
         if (context == null)
             return true;
 
-        int amountIndex = Array.FindIndex(__args, arg => arg is decimal);
-        int phaseIndex = Array.FindIndex(
-            __args,
-            arg => arg?.GetType().IsEnum == true);
-
-        if (amountIndex < 0 || phaseIndex < 0)
-            return true;
-
-        string phase = __args[phaseIndex]!.ToString()!;
-
-        if (context.IsRedirecting && phase == "BeforeOsty")
+        if (context.IsRedirecting && phases == HpLossHookPhase.BeforeOsty)
         {
-            __result = (decimal)__args[amountIndex]!;
+            __result = amount;
             modifiers = Array.Empty<AbstractModel>();
             return false;
         }
 
         if (!context.IsRedirecting &&
-            phase == "AfterOsty" &&
-            context.FirstTarget != null)
+            phases == HpLossHookPhase.AfterOsty &&
+            ReferenceEquals(target, context.FirstTarget))
         {
-            int targetIndex = Array.FindIndex(
-                __args,
-                arg => ReferenceEquals(arg, context.FirstTarget));
-
-            if (targetIndex >= 0)
-                __args[amountIndex] = context.FirstShare;
+            amount = context.FirstShare;
         }
 
         return true;
