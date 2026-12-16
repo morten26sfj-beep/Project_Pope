@@ -5,28 +5,45 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 
 namespace HolyPope.HolyPopeCode.Cards;
 
 public class CallTheAltarBoy : HolyPopeCard, ITranscendenceCard
 {
+    internal const int MaxAltarBoys = 3;
+
+    // Must match the {SummonAmount} placeholder in the localization JSON.
+    private const string SummonAmountVar = "SummonAmount";
+
     public CallTheAltarBoy()
         : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
     {
     }
 
+    // Exposes SummonAmount to the card text.
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DynamicVar(SummonAmountVar, 1m)
+    ];
+
+    // Upgraded: summon 2 instead of 1.
+    protected override void OnUpgrade()
+    {
+        DynamicVars[SummonAmountVar].UpgradeValueBy(1m);
+    }
+
     public CardModel GetTranscendenceTransformedCard()
         => ModelDb.Card<CallTheCongregation>();
-
-    internal const int MaxAltarBoys = 3;
-
-    private int SummonAmount => IsUpgraded ? 2 : 1;
 
     protected override Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
-        => SummonOrRevive(choiceContext, Owner, SummonAmount);
+        => SummonOrRevive(
+            choiceContext,
+            Owner,
+            DynamicVars[SummonAmountVar].IntValue);
 
     internal static async Task<bool> SummonOrRevive(
         PlayerChoiceContext choiceContext,

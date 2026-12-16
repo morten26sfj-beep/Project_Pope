@@ -139,21 +139,53 @@ public static class AltarBoyDamageSharingPatch
 
             context.IsRedirecting = true;
 
+            // Damage the other Altar Boys absorb past their remaining HP.
+            // The game only forwards overflow for the first (vanilla) target,
+            // so the overflow from these extra hits is collected here.
+            decimal overflowToPope = 0m;
+
             foreach (var hit in context.AdditionalHits)
             {
-                if (hit.Amount <= 0 || hit.Target.IsDead)
+                if (hit.Amount <= 0)
                     continue;
 
-                var additionalResults = await CreatureCmd.Damage(
+                // Died in the meantime: their whole share goes to the Pope.
+                if (hit.Target.IsDead)
+                {
+                    overflowToPope += hit.Amount;
+                    continue;
+                }
+
+                var additionalResults = (await CreatureCmd.Damage(
                     choiceContext,
                     new[] { hit.Target },
                     hit.Amount,
                     props | ValueProp.Unblockable,
                     dealer,
                     cardSource,
-                    cardPlay);
+                    cardPlay)).ToList();
+
+                overflowToPope += additionalResults
+                    .Where(result => result.Receiver == hit.Target)
+                    .Sum(result => result.OverkillDamage);
 
                 results.AddRange(additionalResults);
+            }
+
+            // Pope's Block was already used up on the original hit,
+            // so the overflow goes straight to his HP.
+            if (overflowToPope > 0 && context.Pope.IsAlive)
+            {
+                var popeResults = await CreatureCmd.Damage(
+                    choiceContext,
+                    new[] { context.Pope },
+                    overflowToPope,
+                    props | ValueProp.Unblockable,
+                    dealer,
+                    cardSource,
+                    cardPlay);
+
+                results.AddRange(popeResults);
             }
 
             return results;
@@ -199,25 +231,31 @@ internal static class AltarBoyDamageTargetPatch
         if (totalDamage <= 0)
             return true;
 
-        int baseDamage = totalDamage / altarBoys.Count;
-        int remainder = totalDamage % altarBoys.Count;
+        // Pets are kept in summon order (oldest first). A revived Altar Boy
+        // keeps his original place, because the game never re-adds him.
+        int count = altarBoys.Count;
+        int baseDamage = totalDamage / count;
+        int remainder = totalDamage % count;
 
-        for (int i = 0; i < altarBoys.Count; i++)
+        // Odd leftover points go to the most recently summoned boys first.
+        // e.g. 5 dmg / 2 boys -> [2, 3]; 8 dmg / 3 boys -> [2, 3, 3]
+        int ShareFor(int index) => baseDamage + (index >= count - remainder ? 1 : 0);
+
+        // The newest boy always has the biggest share, so he takes the
+        // vanilla hit. The game then forwards his overflow to the Pope.
+        int newest = count - 1;
+        context.FirstTarget = altarBoys[newest];
+        context.FirstShare = ShareFor(newest);
+
+        for (int i = 0; i < newest; i++)
         {
-            int share = baseDamage + (i < remainder ? 1 : 0);
+            int share = ShareFor(i);
 
-            if (i == 0)
-            {
-                context.FirstTarget = altarBoys[i];
-                context.FirstShare = share;
-            }
-            else if (share > 0)
-            {
+            if (share > 0)
                 context.AdditionalHits.Add((altarBoys[i], share));
-            }
         }
 
-        __result = altarBoys[0];
+        __result = altarBoys[newest];
         return false;
     }
 }

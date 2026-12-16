@@ -63,7 +63,8 @@ Verified working:
 - Damage sharing between multiple Altar Boys.
 - Pope's Block is consumed before damage is redirected.
 - Remaining damage is split evenly.
-- Uneven damage gives the extra point to the first Altar Boy.
+- Uneven damage gives the extra point(s) to the most recently summoned Altar Boy(s); a revived boy keeps his original place.
+- Overflow from any Altar Boy killed by his share goes to the Pope's HP.
 - Dead Altar Boys are excluded from damage sharing.
 - A surviving Altar Boy receives all redirected damage.
 
