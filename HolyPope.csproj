@@ -1,13 +1,14 @@
-﻿<Project Sdk="Godot.NET.Sdk/4.5.1" InitialTargets="CheckDependencyPaths">
+﻿<Project Sdk="Godot.NET.Sdk/4.8.0" InitialTargets="CheckDependencyPaths">
     <Import Project="./Sts2PathDiscovery.props" />
-    <PropertyGroup>
-<GodotPath Condition="'$(OS)' == 'Windows_NT'">Z:\godot\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64\Godot_v4.5.1-stable_mono_win64.exe</GodotPath>
 
-<GodotPath Condition="'$(OS)' != 'Windows_NT'">/home/tindeland/Documents/Godot_v4.5.1-stable_mono_linux_x86_64/Godot_v4.5.1-stable_mono_linux.x86_64</GodotPath>
+    <PropertyGroup>
+        <!-- Each developer supplies their own local Godot executable path -->
+        <GodotPath Condition="'$(GodotPath)' == ''">$(GODOT_PATH)</GodotPath>
+
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>true</ImplicitUsings>
-        <Nullable>enable</Nullable> <!--Makes code analysis regarding null values stricter.-->
-        <Publicize>False</Publicize> <!--Allows access to originally private/protected members but may (unlikely to) cause errors.-->
+        <Nullable>enable</Nullable>
+        <Publicize>False</Publicize>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
         <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
