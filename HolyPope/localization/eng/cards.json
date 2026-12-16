@@ -79,7 +79,7 @@
     "HOLYPOPE-HOLY_WATER.description": "Deal 3 damage to a random enemy X times. Gain 1 Holy Power for each hit that deals unblocked damage.",
 
     "HOLYPOPE-CALL_THE_ALTAR_BOY.title": "Call the Altar Boy",
-    "HOLYPOPE-CALL_THE_ALTAR_BOY.description": "Summon an Altar Boy with 5 HP.",
+    "HOLYPOPE-CALL_THE_ALTAR_BOY.description": "Summon {SummonAmount} Altar Boy(s) with 5 HP.",
 
     "HOLYPOPE-CALL_THE_CONGREGATION.title": "Call the Congregation",
     "HOLYPOPE-CALL_THE_CONGREGATION.description": "Revive or summon Altar Boys until you have 3.\nGain 1 [gold]Holy Power[/gold] for each revived or summoned."
