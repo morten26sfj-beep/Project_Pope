@@ -58,4 +58,9 @@ await PowerCmd.Apply<HolyPower>(
     this
 );
     }
+
+        protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2); // 3 -> 5
+    }
 }
