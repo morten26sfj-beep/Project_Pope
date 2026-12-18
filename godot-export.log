@@ -1,0 +1,355 @@
+WorkerThreadPool: 12 threads, 9 max low-priority.
+Godot Engine v4.5.1.stable.mono.official.f62fdbde1 - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Unrecognized output string "misc2" in mapping:
+030000000d0f0000ab01000011010000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc2:b2,paddle1:b19,paddle2:b18,paddle3:b15,paddle4:b5,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Linux,
+Unrecognized output string "misc2" in mapping:
+050000000d0f00009601000091000000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc2:b2,paddle1:b19,paddle2:b18,paddle3:b15,paddle4:b5,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Linux,
+Unrecognized output string "misc2" in mapping:
+030000007e0500006920000011010000,Nintendo Switch 2 Pro Controller,a:b0,b:b1,back:b14,dpdown:b8,dpleft:b10,dpright:b9,dpup:b11,guide:b16,leftshoulder:b12,leftstick:b15,lefttrigger:b13,leftx:a0,lefty:a1~,misc1:b17,misc2:b20,paddle1:b18,paddle2:b19,rightshoulder:b4,rightstick:b7,righttrigger:b5,rightx:a2,righty:a3~,start:b6,x:b2,y:b3,platform:Linux,
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+.NET: Initializing module...
+Found hostfxr: /usr/lib/dotnet/host/fxr/10.0.16/libhostfxr.so
+.NET: hostfxr initialized
+.NET: GodotPlugins initialized
+System.IO.FileNotFoundException: Could not load file or assembly 'sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.
+
+File name: 'sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null'
+   at System.ModuleHandle.ResolveType(QCallModule module, Int32 typeToken, IntPtr* typeInstArgs, Int32 typeInstCount, IntPtr* methodInstArgs, Int32 methodInstCount, ObjectHandleOnStack type)
+   at System.ModuleHandle.ResolveTypeHandle(Int32 typeToken, RuntimeTypeHandle[] typeInstantiationContext, RuntimeTypeHandle[] methodInstantiationContext)
+   at System.Reflection.RuntimeModule.ResolveType(Int32 metadataToken, Type[] genericTypeArguments, Type[] genericMethodArguments)
+   at System.Reflection.CustomAttribute.FilterCustomAttributeRecord(MetadataToken caCtorToken, MetadataImport& scope, RuntimeModule decoratedModule, MetadataToken decoratedToken, RuntimeType attributeFilterType, Boolean mustBeInheritable, ListBuilder`1& derivedAttributes, RuntimeType& attributeType, IRuntimeMethodInfo& ctorWithParameters, Boolean& isVarArg)
+   at System.Reflection.CustomAttribute.AddCustomAttributes(ListBuilder`1& attributes, RuntimeModule decoratedModule, Int32 decoratedMetadataToken, RuntimeType attributeFilterType, Boolean mustBeInheritable, ListBuilder`1 derivedAttributes)
+   at System.Reflection.CustomAttribute.GetCustomAttributes(RuntimeModule decoratedModule, Int32 decoratedMetadataToken, Int32 pcaCount, RuntimeType attributeFilterType)
+   at System.Reflection.CustomAttribute.GetCustomAttributes(RuntimeType type, RuntimeType caType, Boolean inherit)
+   at Godot.Bridge.ScriptManagerBridge.<LookupScriptsInAssembly>g__LookupScriptForClass|13_0(Type type) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/ScriptManagerBridge.cs:line 303
+   at Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly assembly) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/ScriptManagerBridge.cs:line 354
+   at GodotPlugins.Main.LoadProjectAssembly(Char* nAssemblyPath, godot_string* outLoadedAssemblyPath) in /root/godot/modules/mono/glue/GodotSharp/GodotPlugins/Main.cs:line 154
+.NET: Failed to load project assembly
+CORE API HASH: 2580361198
+EDITOR API HASH: 114773189
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: /home/deltager/.config/godot/editor_settings-4.5.tres
+EditorSettings: Load OK!
+EditorTheme: Generating new theme for the config '66886095'.
+EditorTheme: Generating new icons.
+EditorTheme: Generating new fonts.
+EditorTheme: Generating new styles.
+Found .NET Sdk version '10.0.116': /usr/lib/dotnet/sdk/10.0.116
+Loading resource: /home/deltager/.cache/godot/editor_doc_cache-4.5.res
+Loaded system CA certificates
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+.NET: Reloading assemblies...
+Unloading assembly load context...
+Assembly load context unloaded successfully.
+System.IO.FileNotFoundException: Could not load file or assembly 'sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.
+
+File name: 'sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null'
+   at System.ModuleHandle.ResolveType(QCallModule module, Int32 typeToken, IntPtr* typeInstArgs, Int32 typeInstCount, IntPtr* methodInstArgs, Int32 methodInstCount, ObjectHandleOnStack type)
+   at System.ModuleHandle.ResolveTypeHandle(Int32 typeToken, RuntimeTypeHandle[] typeInstantiationContext, RuntimeTypeHandle[] methodInstantiationContext)
+   at System.Reflection.RuntimeModule.ResolveType(Int32 metadataToken, Type[] genericTypeArguments, Type[] genericMethodArguments)
+   at System.Reflection.CustomAttribute.AddCustomAttributes(ListBuilder`1& attributes, RuntimeModule decoratedModule, Int32 decoratedMetadataToken, RuntimeType attributeFilterType, Boolean mustBeInheritable, ListBuilder`1 derivedAttributes)
+   at System.Reflection.CustomAttribute.GetCustomAttributes(RuntimeModule decoratedModule, Int32 decoratedMetadataToken, Int32 pcaCount, RuntimeType attributeFilterType)
+   at System.Reflection.CustomAttribute.GetCustomAttributes(RuntimeType type, RuntimeType caType, Boolean inherit)
+   at Godot.Bridge.ScriptManagerBridge.<LookupScriptsInAssembly>g__LookupScriptForClass|13_0(Type type) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/ScriptManagerBridge.cs:line 303
+   at Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly assembly) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/ScriptManagerBridge.cs:line 354
+   at GodotPlugins.Main.LoadProjectAssembly(Char* nAssemblyPath, godot_string* outLoadedAssemblyPath) in /root/godot/modules/mono/glue/GodotSharp/GodotPlugins/Main.cs:line 154
+ERROR: .NET: Failed to load project assembly.
+   at: reload_project_assemblies (modules/mono/mono_gd/gd_mono.cpp:801)
+.NET: Reloading assemblies...
+Unloading assembly load context...
+Assembly load context unloaded successfully.
+System.IO.FileNotFoundException: Could not load file or assembly 'sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.
+
+File name: 'sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null'
+   at System.ModuleHandle.ResolveType(QCallModule module, Int32 typeToken, IntPtr* typeInstArgs, Int32 typeInstCount, IntPtr* methodInstArgs, Int32 methodInstCount, ObjectHandleOnStack type)
+   at System.ModuleHandle.ResolveTypeHandle(Int32 typeToken, RuntimeTypeHandle[] typeInstantiationContext, RuntimeTypeHandle[] methodInstantiationContext)
+   at System.Reflection.RuntimeModule.ResolveType(Int32 metadataToken, Type[] genericTypeArguments, Type[] genericMethodArguments)
+   at System.Reflection.CustomAttribute.AddCustomAttributes(ListBuilder`1& attributes, RuntimeModule decoratedModule, Int32 decoratedMetadataToken, RuntimeType attributeFilterType, Boolean mustBeInheritable, ListBuilder`1 derivedAttributes)
+   at System.Reflection.CustomAttribute.GetCustomAttributes(RuntimeModule decoratedModule, Int32 decoratedMetadataToken, Int32 pcaCount, RuntimeType attributeFilterType)
+   at System.Reflection.CustomAttribute.GetCustomAttributes(RuntimeType type, RuntimeType caType, Boolean inherit)
+   at Godot.Bridge.ScriptManagerBridge.<LookupScriptsInAssembly>g__LookupScriptForClass|13_0(Type type) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/ScriptManagerBridge.cs:line 303
+   at Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(Assembly assembly) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/ScriptManagerBridge.cs:line 354
+   at GodotPlugins.Main.LoadProjectAssembly(Char* nAssemblyPath, godot_string* outLoadedAssemblyPath) in /root/godot/modules/mono/glue/GodotSharp/GodotPlugins/Main.cs:line 154
+ERROR: .NET: Failed to load project assembly.
+   at: reload_project_assemblies (modules/mono/mono_gd/gd_mono.cpp:801)
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/baptize.png-b50b8d1a8d121e3596db616ae58a2183.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/baptize.png.import[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/blasphemy.png-8da39517e9b2da30638bf897c839128f.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/blasphemy.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bloody_mary.png-8298cfccbc9beee797cb412837e94996.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/bloody_mary.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/call_the_altar_boy.png-e9b07c08608984cce5021be1b44d0a5d.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/call_the_altar_boy.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/call_the_congregation.png-fca6e47698ac64fffdb7d1c05508fd5c.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/call_the_congregation.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/card.png-646b6eaa1a32ee4316dee2647e800e36.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/card.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/condemn.png-d93988649cb7092e16cc889db230e981.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/condemn.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/confession.png-f016f9e73e29fac78574b214b67a2af9.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/confession.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/divine_protection.png-1fa38d738c213b1ab16e49b817e016d2.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/divine_protection.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/eye_for_an_eye.png-d6d13ab646a7a6f82e05118fde67f381.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/eye_for_an_eye.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/hand_of_god.png-5688e55e990010bdf919b86aa1a52343.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/hand_of_god.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_light.png-48a7249b7fb0add8e931796ff6b0fc06.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/holy_light.png.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_nova.png-20454398b27baadb6429d1d5168e5f8c.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/holy_nova.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_defend.png-25ba9f8981b705b9ee1d470d05fd1e10.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/holy_pope_defend.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_strike.png-6ce55baef1aa6bbabb8fe0287526b727.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/holy_pope_strike.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_water.png-789c6312945e22c68955099786d8d3ad.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/holy_water.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/inquisition.png-d403c8b657ba34ef668516db8b0004e1.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/inquisition.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/martyrdom.png-a594fb7abd985803a8355a793453397b.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/martyrdom.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/nine_tails.png-79f5eeca42cdb4256597205f3ef11587.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/nine_tails.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/prayer.png-1ce542426822180f009d1fe38948dd9c.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/prayer.png.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/preach.png-fa2b1acaafa3a80fe6937a729e4b03e1.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/preach.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/ritual_dagger.png-771899860c542cdc297bb17d874b9ada.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/ritual_dagger.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sanctuary.png-70335a9de8e692102e46c12a441ad883.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/sanctuary.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/smite.png-68a770c219e464104746d64b88db6c28.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/smite.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/stigmata.png-f5d91520910f2a9ad54d3c7f7ef199cc.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/stigmata.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/the_rapture.png-e37393f54946448b1af0e1fe814f54f6.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/the_rapture.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/tithe.png-58c1cea1be725994b45c8bf066669443.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/tithe.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/touch_sin.png-164b1946df44f17073707b698ad7651d.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/touch_sin.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/vespers.png-f5f1e956a14f393daefb666136cd4554.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/big/vespers.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/baptize.png-905e30994cf8b89bbf489660fc3b977c.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/baptize.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Baptize_original.png-471a745fce1fb4ce49d786d3b4434456.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/Baptize_original.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/blasphemy.png-6144c88bf1bf951e6110e622e63b4481.ctex[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/blasphemy.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bloody_mary.png-503ea643d9caf57577b406cf6ffcd98a.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/bloody_mary.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/call_the_altar_boy.png-443cc07f2f898c4cde34bc033b9aa28a.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/call_the_altar_boy.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/call_the_congregation.png-2733d3d086c8a29993ec87c9389bcd12.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/call_the_congregation.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/card.png-39d3c2af58f6e08025b0437c382a9033.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/card.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/condemn.png-38f03dc77f79a2fe297567cf6a0cf2b6.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/condemn.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/confession.png-c5bb910194709675fca36e0b9163a362.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/confession.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/divine_protection.png-d97e1a5e2ca35c1a13219ae4e57b9121.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/divine_protection.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/eye_for_an_eye.png-23c27ec9e0ffaaa9dc9d664842a6d3de.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/eye_for_an_eye.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/hand_of_god.png-2911112185c517177e79c643e75eaa74.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/hand_of_god.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/HolyWater.png-9d00b3379af061a1b1314538d3141cfe.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/HolyWater.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_light.png-48828b0edd1289a165de55d2f32b0466.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/holy_light.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_nova.png-fabe319299b4a54beef5d8b927c2f47d.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/holy_nova.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_defend.png-77e6abe503a7675e994bb809cb57149b.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/holy_pope_defend.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_strike.png-5e1d98248723139aff080704be214c5e.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/holy_pope_strike.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_water.png-1bdbe1c047adfac53b437e6c48af3e73.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/holy_water.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/inquisition.png-f24f0a77a05f88203e28f4e78aa7128b.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/inquisition.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/martyrdom.png-706cf17086a680171ab58c060b05b9e8.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/martyrdom.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/NineTails.png-bcf14649a28bfeb50c9ccfcce5b5ecbe.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/NineTails.png.import[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/nine_tails.png-3cdf9cae5152fa38d4423406cdc951ad.ctex[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/nine_tails.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/prayer.png-7d38d467e468b07357d70b3e30c5bcfc.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/prayer.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Prayer_original.png-8e4f1835bcbe52ecb41b5a9a73a63464.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/Prayer_original.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/preach.png-df4bcdaa2479a27826cd4cff79fb824c.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/preach.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/ritual_dagger.png-587464eb16098962d99b44a1f943b0bd.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/ritual_dagger.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sanctuary.png-791e96e2666f3155ce71f9c655ac943a.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/sanctuary.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/smite.png-b51ece9689aba251779c3162b5d2125b.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/smite.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Smite_original.png-0bf73b9d72c6182013caeb48ad586d78.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/Smite_original.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/stigmata.png-f983a688768e10e9c2e446abc8c08289.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/stigmata.png.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/the_rapture.png-ffdf18ce0b26085aa24b880dfc4b7d11.ctex[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/the_rapture.png.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/tithe.png-bd8959639f3650ca07ec1c5ea9930de2.ctex[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/tithe.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/touch_sin.png-dc2cece09fc8dba589d1a2732a1a6229.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/touch_sin.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/vespers.png-e537d9f53f9ff1411c06f6434c8d56c3.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/card_portraits/vespers.png.import[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/big_energy.png-7e92cea6946b184e689d0f70bcb5ce77.ctex[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/big_energy.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/character_icon_char_name.png-22c10a0ba34df2048b9cb01db05db948.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/character_icon_char_name.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/char_select_char_name.png-1a609aae37a5bbdb3e1e69966d7e554f.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/char_select_char_name.png.import[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/char_select_char_name_locked.png-f1992d9e78f38da64b47d43da952673d.ctex[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/char_select_char_name_locked.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/HolyPope.png-d808ddba75fe49a1a202cb2fb57694a5.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/HolyPope.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/HolyPopeBackground.png-9974b1c8a2c03a0b9e9a8d05dd64e0f7.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/HolyPopeBackground.png.import[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/HolyPope_small.png-5d39dbe16a3d30f0a3c23cfe5a1c1f26.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/HolyPope_small.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/map_marker_char_name.png-ad7209efdc9ec3a3e972e44dfc718a23.ctex[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/map_marker_char_name.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/text_energy.png-c1cd7d1536341ec13cc69c147437489c.ctex[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/charui/text_energy.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Altarling.png-07bdbbb94abf42580c3531024c62b918.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/monsters/altar_boy/Altarling.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Altarling_small.png-7440d67dba486aee598062a7701cc222.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/monsters/altar_boy/Altarling_small.png.import[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/potion.png-49e81c505658beaddea0d64d8544a995.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/potions/outline/potion.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/potion.png-bd3a5e3e29c0d4227114faa90552871c.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/potions/potion.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/altar_boy_persistence_power.png-ce0fe41b1cd79b18e15df7e2d74dbbd6.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/big/altar_boy_persistence_power.png.import[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_power.png-0bcbd7ba761cf6740f9ef8f72e3c5779.ctex[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/big/holy_power.png.import[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/power.png-c56f2d78cef10310a49856397de69ae4.ctex[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/big/power.png.import[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/unholy_power.png-bf2beb4ed9f538c154973fc327b4f237.ctex[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/big/unholy_power.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/altar_boy_persistence_power.png-8ba976dd88a5e5fde3b99155979b1f1d.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/altar_boy_persistence_power.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_power.png-95944d2f8cca952fddcfdab0a20a6449.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/holy_power.png.import[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/power.png-71b2eca5ff004bd70ef0219842ef8a7c.ctex[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/power.png.import[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/unholy_power.png-f367c01e8d3bd9957367e66cc37fb1e7.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/powers/unholy_power.png.import[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_bible.png-89d65c8d5122009d743b29b44ef152d7.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/relics/big/holy_pope_bible.png.import[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/relic.png-9c3d1e8f99450ccae78ea819d8c3b36b.ctex[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/relics/big/relic.png.import[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_bible.png-cfbacc9de791ea8831951794c406999f.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/relics/holy_pope_bible.png.import[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/holy_pope_bible_outline.png-76f464e433d9b93f1fb18bd6411c72e6.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/relics/holy_pope_bible_outline.png.import[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/relic.png-eecd69fececad0a1a7930644ffdf63b7.ctex[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/relics/relic.png.import[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/relic_outline.png-47e78ec5bc92538962f27045f3a42170.ctex[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/relics/relic_outline.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-0eb0582c226a584f36c5f38b56495557-char_select_bg_holy_pope.scn[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/ancients.json[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/cards.json[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/card_keywords.json[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/characters.json[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/monsters.json[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/powers.json[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/relics.json[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://HolyPope/localization/eng/static_hover_tips.json[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/mod_image.png-b5cd83fd6f35c9644ec210dec868ea71.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://HolyPope/mod_image.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Blasphemy.cs[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/BloodyMary.cs[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/CallTheAltarBoy.cs[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/CallTheCongregation.cs[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Condemn.cs[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Confession.cs[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/DivineProtection.cs[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/EyeForAnEye.cs[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HandOfGod.cs[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyLight.cs[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyNova.cs[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyPopeBaptize.cs[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyPopeCard.cs[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyPopeDefend.cs[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyPopePrayer.cs[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyPopeSmite.cs[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyPopeStrike.cs[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/HolyWater.cs[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Inquisition.cs[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Martyrdom.cs[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/NineTails.cs[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/PlayerTargetedSkill.cs[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Preach.cs[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/RitualDagger.cs[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Sanctuary.cs[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Stigmata.cs[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/TheRapture.cs[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Tithe.cs[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/TouchOfSin.cs[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Cards/Vespers.cs[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Character/HolyPope.cs[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Character/HolyPopeCardPool.cs[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Character/HolyPopePotionPool.cs[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Character/HolyPopeRelicPool.cs[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Extensions/OfferHelper.cs[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Extensions/StringExtensions.cs[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Monsters/AltarBoy.cs[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Patches/AltarBoyDamageSharingPatch.cs[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Patches/AltarBoyHealthBarPatch.cs[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Patches/AltarBoyPositionPatch.cs[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Patches/BaptizeTargetingPatch.cs[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Potions/HolyPopePotion.cs[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/AltarBoyPersistencePower.cs[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/BleedPower.cs[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/ConfessionPower.cs[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/ExecutePower.cs[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/EyeForAnEyePower.cs[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/HolyPopePower.cs[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/HolyPower.cs[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/MartyrdomPower.cs[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/SanctuaryPower.cs[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Powers/UnholyPower.cs[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Relics/CrownOfThorns.cs[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Relics/HolyPopeBible.cs[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Relics/HolyPopeRelic.cs[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/Relics/LambsHead.cs[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://HolyPopeCode/MainFile.cs[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-1073e801cf6fb80eeeb20c90c256ee97-holypope-altar_boy.scn[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://HolyPope.json[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://HolyPope/images/scenes/char_select_bg_holy_pope.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://scenes/creature_visuals/holypope-altar_boy.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://HolyPope/mod_image.png[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+Script docs haven't been properly loaded or regenerated, so don't save them to disk.
+EditorSettings: Save OK!
+Unloading: Disposing tracked instances...
+Unloading: Finished disposing tracked instances.
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Orphan StringName: Node (static: 5, total: 6)
+StringName: 1 unclaimed string names at exit.

@@ -108,8 +108,30 @@
         <Error Text=" Godot path must be set up before publishing; Godot not found at path '$(GodotPath)'. Check Directory.Build.props file." Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')" />
     </Target>
     
-    <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
-        <Message Text="Exporting Godot .pck to mods folder" Importance="high" />
-        <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;BasicExport&quot; &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;" EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1" ContinueOnError="true" />
-    </Target>
+<Target Name="GodotPublish" AfterTargets="Publish"
+        Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
+
+    <PropertyGroup>
+        <PckStageDir>$(MSBuildProjectDirectory)/.godot/holypope-export</PckStageDir>
+        <StagedPck>$(PckStageDir)/$(MSBuildProjectName).pck</StagedPck>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(PckStageDir)" />
+    <Delete Files="$(StagedPck)" />
+
+    <Message Text="Exporting Godot resource pack." Importance="high" />
+
+    <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;BasicExport&quot; &quot;$(StagedPck)&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)"
+          EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
+          IgnoreStandardErrorWarningFormat="true"
+          StandardErrorImportance="High" />
+
+    <Error Condition="!Exists('$(StagedPck)')"
+           Text="Godot did not produce the expected PCK file." />
+
+    <Copy SourceFiles="$(StagedPck)"
+          DestinationFolder="$(ModsPath)$(MSBuildProjectName)/" />
+
+</Target>
 </Project>
